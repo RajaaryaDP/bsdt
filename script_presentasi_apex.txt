@@ -1,0 +1,87 @@
+============================================================
+SCRIPT PRESENTASI SINGKAT - GLOBAL FAST FOODS APP (~3 MENIT)
+============================================================
+
+1. PEMBUKAAN & DASHBOARD (Home)
+[AKSI] Buka halaman Home (Dashboard).
+[UCAPAN]
+"Halo Bapak/Ibu, saya [NAMA], NIM [NIM]. Ini aplikasi Oracle APEX
+saya: Global Fast Foods App, pakai skema tabel f_* untuk proses bisnis
+pemesanan dan operasional restoran. Di dalamnya sudah ada CRUD, Report,
+Dashboard, Query, 3 Function, 2 Procedure, 3 Trigger, dan Sequence.
+
+Di Home langsung tampil Dashboard: 4 KPI Cards (Total Orders, Pendapatan,
+Jumlah Menu, Pelanggan), Bar Chart Menu Terlaris yang memanggil function
+calc_line_subtotal, dan Pie Chart Penjualan per Staff."
+
+------------------------------------------------------------
+
+2. CRUD MENU + TRIGGER VALIDASI & AUDIT (Food Items & Price Audit Log)
+[AKSI] Klik Food Items -> klik Create -> isi harga -5 -> klik Create
+(muncul error) -> ubah harga jadi 3.25 -> Create. Lalu Edit harga 1 menu
+-> Save -> buka Price Audit Log.
+[UCAPAN]
+"Di menu Food Items ada CRUD lengkap dengan Popup LOV untuk kategori
+dan Sequence f_food_items_seq untuk ID otomatis.
+Pertama saya tes Trigger validasi trg_validate_food_item: kalau input
+harga minus 5 lalu Create, langsung ditolak error. Kalau diubah ke 3.25,
+data berhasil masuk.
+Kedua, kalau saya edit harga menu lalu simpan, Trigger audit
+trg_audit_food_price otomatis mencatat harga lama, harga baru, user,
+dan tanggal di halaman Price Audit Log ini."
+
+------------------------------------------------------------
+
+3. CRUD PELANGGAN + FUNCTION (Customers)
+[AKSI] Klik Customers -> arahkan kursor ke kolom Total Spending & Tier.
+[UCAPAN]
+"Di menu Customers, selain CRUD dengan sequence, query report-nya
+memanggil 2 Function: get_customer_spending untuk total belanja, dan
+get_customer_tier untuk menentukan tier Gold, Silver, Bronze, atau New."
+
+------------------------------------------------------------
+
+4. MASTER-DETAIL + COMPOUND TRIGGER (Orders -> Order Details)
+[AKSI] Klik Orders -> Edit Order 5686 -> ubah Quantity jadi 0 -> Save
+(muncul error) -> ubah Quantity jadi angka valid (misal tambah 1) ->
+Save -> tunjukkan Order Total otomatis berubah.
+[UCAPAN]
+"Di menu Orders memakai Master-Detail antara f_orders dan f_order_lines,
+dengan Order Total dibuat Display Only karena dihitung otomatis oleh
+Compound Trigger trg_order_lines_manage.
+Kalau Quantity diisi 0, trigger menolak dengan error. Kalau diisi valid
+lalu disimpan, Order Total langsung terhitung ulang otomatis."
+
+------------------------------------------------------------
+
+5. REPORT JOIN 5 TABEL + FUNCTION (Sales Report)
+[AKSI] Klik Sales Report -> tunjukkan tabel (boleh tes Search singkat).
+[UCAPAN]
+"Halaman Sales Report ini menggabungkan 5 tabel dengan JOIN dan memanggil
+function calc_line_subtotal untuk kolom Line Subtotal."
+
+------------------------------------------------------------
+
+6. STORED PROCEDURES (Operational Tools)
+[AKSI] Klik Operational Tools.
+- Pilih Shift & Staff yang BELUM ada di tabel bawah -> klik Assign Shift
+  (sukses & muncul di tabel) -> klik Assign Shift lagi pakai data sama
+  (muncul error duplikat).
+- Di form kanan pilih kategori reguler + isi 5 -> klik Update Harga
+  Kategori (sukses).
+[UCAPAN]
+"Terakhir di Operational Tools ada 2 Stored Procedure yang dipanggil
+langsung dari tombol APEX:
+1. assign_staff_shift untuk jadwal shift staff. Data baru langsung masuk
+   ke tabel bawah, dan kalau diinput shift serta staff yang sama lagi,
+   otomatis ditolak exception DUP_VAL_ON_INDEX.
+2. adjust_menu_price untuk ubah harga satu kategori sekaligus, dan
+   perubahannya otomatis ikut tercatat di Price Audit Log oleh trigger."
+
+------------------------------------------------------------
+
+7. PENUTUP
+[AKSI] Kembali ke Home.
+[UCAPAN]
+"Sekian presentasi Global Fast Foods App dari saya, terima kasih."
+============================================================
